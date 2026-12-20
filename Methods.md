@@ -1,6 +1,6 @@
 # Methods
 
-This page describes the methods used in the phishing detection project: handling missing data (MICE), handling outliers (Isolation Forest), and the algorithms applied (XGBoost, Random Forest and a neural network trained with Adam). The same content is also available as a PDF: [Methods.pdf](Methods.pdf).
+This page describes the methods used in the phishing detection project: handling missing data (MICE), handling outliers (Isolation Forest), and the algorithms applied (XGBoost, Random Forest and a neural network trained with Adam).
 
 ## Dealing with Missing Data
 
