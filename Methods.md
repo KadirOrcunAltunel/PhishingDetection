@@ -252,7 +252,7 @@ In the analytical exploration of the phishing dataset, we employ two pivotal act
 
 #### ReLU Activation
 
-The Rectified Linear Unit (ReLU) activation function is defined mathematically as $`g(a) = \operatorname{reclin}(a) = \max(0, a)`$. It possesses a lower bound at zero, ensuring that the output is non-negative across its domain. This characteristic of ReLU often results in sparse activation within the network, where a significant proportion of the neurons output zero, effectively deactivating those pathways. Additionally, the function is unbounded above, allowing for a range of activation without an upper limit. It also exhibits a strictly increasing nature, which aids in mitigating the vanishing gradient problem by maintaining strong gradients for positive input values.
+The Rectified Linear Unit (ReLU) activation function is defined mathematically as $`g(a) = \mathrm{reclin}(a) = \max(0, a)`$. It possesses a lower bound at zero, ensuring that the output is non-negative across its domain. This characteristic of ReLU often results in sparse activation within the network, where a significant proportion of the neurons output zero, effectively deactivating those pathways. Additionally, the function is unbounded above, allowing for a range of activation without an upper limit. It also exhibits a strictly increasing nature, which aids in mitigating the vanishing gradient problem by maintaining strong gradients for positive input values.
 
 ![ReLU activation function](images/relu.png)
 
