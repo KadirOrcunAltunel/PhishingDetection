@@ -144,7 +144,7 @@ XGBoost minimizes a loss function $`L(y, \hat{y})`$ such as the mean squared err
 L(y, \hat{y}) = \sum_{i=1}^{n} (y_i - \hat{y}_i)^2
 ```
 
-During each iteration, a new tree is fitted to the negative gradients of the loss function, which denote the steepest descent direction for minimizing loss which represents the gradient of the loss function with respect to the predictions at iteration $`t-1`$:
+During each iteration, a new tree is fitted to the negative gradients of the loss function, which denote the steepest descent direction for minimizing loss. Here $`g_i`$ is the negative gradient of the loss function with respect to the predictions at iteration $`t-1`$:
 
 ```math
 g_i = -\frac{\partial L(y_i, \hat{y}_i^{(t-1)})}{\partial \hat{y}_i^{(t-1)}}
@@ -164,7 +164,7 @@ The regularization term $`\Omega(f)`$ is defined as:
 
 where $`T`$ represents the number of leaves in the tree, $`w`$ denotes leaf weights, and $`\gamma`$ and $`\lambda`$ are regularization coefficients. This regularization framework intricately balances model complexity and training error.
 
-XGBoost employs a quantile sketch algorithm to efficiently determine optimal split points during tree construction, using second-order gradient information (Hessian) to prioritize splits that maximize gain, adjusted for complexity:
+XGBoost employs a quantile sketch algorithm to efficiently determine optimal split points during tree construction, using second-order gradient information (the Hessian) to prioritize splits that maximize gain, adjusted for complexity. The Hessian of a function $`f`$ is the matrix of its second partial derivatives:
 
 ```math
 H(f) = \left[ \frac{\partial^2 f}{\partial x_i \, \partial x_j} \right]_{i,j=1}^{n}
@@ -272,7 +272,7 @@ f'(x) = f(x)\,(1 - f(x))
 
 indicating that it is continuously differentiable and its slope is steepest at $`x = 0`$.
 
-A noteworthy aspect of the sigmoid function is that it is not symmetrical around the origin, leading to outputs that are always positive. Consequently, neuron activations will consistently be of the same sign, a phenomenon that can lead to undesirable effects in the gradient-based learning process. However, this can be mitigated by scaling the sigmoid function to adjust its range and centering its output around zero.
+A noteworthy aspect of the sigmoid function is that its output is not centered around zero: the outputs are always positive. Consequently, neuron activations will consistently be of the same sign, a phenomenon that can lead to undesirable effects in the gradient-based learning process. However, this can be mitigated by scaling the sigmoid function to adjust its range and centering its output around zero.
 
 ![Sigmoid activation function](images/sigmoid.png)
 
@@ -431,7 +431,7 @@ by computing the geometric sum of the series.
 
 This bias correction mechanism is vital for accurately reflecting the momentum and rate of change in the parameter updates during the initial phase of optimization.
 
-To correct for the initial bias introduced by exponential smoothing in cases where the input $`u(t)`$ is constant, one can normalize the smoothed value $`\overline{u}(t)`$ by dividing it by $`(1 - \beta^{t+1})`$. This adjustment ensures that the smoothed values reflect a constant vector more accurately when $`u(t) = u`$.
+To correct for the initial bias introduced by exponential smoothing in cases where the input $`u(t)`$ is constant, one can normalize the smoothed value $`\overline{u}(t)`$ by dividing it by $`(1 - \beta^{t+1})`$. When $`u(t) = u`$, this division returns exactly the constant vector $`u`$, so the smoothed values no longer start out biased toward zero.
 
 Furthermore, even when the input sequence $`u(0), u(1), u(2), \ldots`$ is not strictly constant but varies slightly around a constant value, applying this bias correction, using the sequence $`\overline{u}(t) / (1 - \beta^t)`$, improves the approximation of the true values, particularly at the start of the sequence. As the number of iterations $`t`$ increases, the term $`\beta^t`$ approaches zero, and the impact of the bias correction diminishes, becoming negligible as the algorithm proceeds.
 
